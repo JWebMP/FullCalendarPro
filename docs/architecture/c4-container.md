@@ -11,7 +11,7 @@ This section describes how the FullCalendar Pro plugin is packaged and interacts
 graph TD
   Maven(Maven Build)
   FullcalendarProJar(FullCalendar Pro JAR)
-  GuicedeeModule(GuicedEE Scan Modules)
+  GuicedeeModule(Guiced Scan Modules)
   PageConfigurator(FullCalendarProPageConfigurator)
   JwebmpRuntime(JWebMP Runtime)
   Browser(Web Browser)

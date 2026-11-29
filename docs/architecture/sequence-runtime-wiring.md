@@ -10,7 +10,7 @@ sequenceDiagram
   participant Browser
 
   Runtime->>ModuleScan: ServiceLoader reads module inclusion descriptor
-  ModuleScan->>Runtime: expose GuicedEE modules
+  ModuleScan->>Runtime: expose Guiced modules
   Runtime->>Configurator: instantiate FullCalendarProPageConfigurator
   Configurator->>Browser: push page definitions + widget assets
   Browser->>Runtime: request/render FullCalendar interface
