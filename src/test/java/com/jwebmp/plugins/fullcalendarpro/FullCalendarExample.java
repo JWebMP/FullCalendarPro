@@ -15,25 +15,19 @@ import java.util.concurrent.TimeUnit;
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getTsFilename;
 
 @NgComponent(value = "full-calendar-example")
-public class FullCalendarExample extends DivSimple<FullCalendarExample>
-        implements INgComponent<FullCalendarExample>
-{
+public class FullCalendarExample extends DivSimple<FullCalendarExample> implements INgComponent<FullCalendarExample> {
     @Override
-    protected void init()
-    {
+    protected void init() {
         add(new FullCalendarProComponentExample());
         super.init();
     }
 
     @Test
-    public void testAppSearch() throws IOException, InterruptedException
-    {
-        GuiceContext.instance()
-                .inject();
-        for (INgApp<?> app : TypeScriptCompiler.getAllApps())
-        {
-            System.out.println("Test Generating @NgApp (" + getTsFilename(app.getClass()) + ") " +
-                    "in folder " + IComponent.getClassDirectory(app.getClass()));
+    public void testAppSearch() throws IOException, InterruptedException {
+        GuiceContext.instance().inject();
+        for (INgApp<?> app : TypeScriptCompiler.getAllApps()) {
+            System.out.println("Test Generating @NgApp (" + getTsFilename(app.getClass()) + ") " + "in folder "
+                    + IComponent.getClassDirectory(app.getClass()));
             System.out.println("================");
             //	compiler.renderAppTS(app);
             System.out.println("================");

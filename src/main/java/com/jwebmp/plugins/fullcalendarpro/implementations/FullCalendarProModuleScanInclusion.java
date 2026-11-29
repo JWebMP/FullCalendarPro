@@ -4,11 +4,10 @@ import com.guicedee.client.services.config.IGuiceScanModuleInclusions;
 
 import java.util.Set;
 
-public class FullCalendarProModuleScanInclusion implements IGuiceScanModuleInclusions<FullCalendarProModuleScanInclusion>
-{
+public class FullCalendarProModuleScanInclusion
+        implements IGuiceScanModuleInclusions<FullCalendarProModuleScanInclusion> {
     @Override
-    public Set<String> includeModules()
-    {
+    public Set<String> includeModules() {
         return Set.of("com.jwebmp.plugins.fullcalendarpro");
     }
 }

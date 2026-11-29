@@ -28,9 +28,11 @@ import com.jwebmp.core.services.IPageConfigurator;
  * HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries WARNING: Respond.js doesn't work if you view the page via
  * file://
  */
-@PluginInformation(pluginName = "Full Calendar",
+@PluginInformation(
+        pluginName = "Full Calendar",
         pluginUniqueName = "full-calendar-pro",
-        pluginDescription = "Full Calendar Pro is the purchased library from the free, open-source project that enables you to design full calendar-like features and functions that is fully interactive, ajax controlled and mobile friendly. ",
+        pluginDescription =
+                "Full Calendar Pro is the purchased library from the free, open-source project that enables you to design full calendar-like features and functions that is fully interactive, ajax controlled and mobile friendly. ",
         pluginVersion = "6.1.19",
         pluginDependancyUniqueIDs = "jquery,moment",
         pluginCategories = "jquery, calendar, schedular, event planner, events, ui, web",
@@ -47,9 +49,7 @@ import com.jwebmp.core.services.IPageConfigurator;
         pluginGroupId = "com.jwebmp.plugins",
         pluginArtifactId = "full-calendar-pro",
         pluginModuleName = "com.jwebmp.plugins.fullcalendarpro",
-        pluginStatus = PluginStatus.Released
-)
-
+        pluginStatus = PluginStatus.Released)
 @TsDependency(value = "@fullcalendar/resource-timegrid", version = "^6.1.19")
 @TsDependency(value = "@fullcalendar/resource-timeline", version = "^6.1.19")
 @TsDependency(value = "@fullcalendar/adaptive", version = "^6.1.19")
@@ -63,27 +63,21 @@ import com.jwebmp.core.services.IPageConfigurator;
 @NgBootImportReference(value = "!adaptivePlugin", reference = "@fullcalendar/adaptive")
 */
 
-
 /*@NgBootGlobalField("FullCalendarModule.registerPlugins([\n" +
-        "  resourceTimeGridPlugin,\n" +
-        "  resourceTimelinePlugin,\n" +
-        "  resourceDayGridPlugin,\n" +
-        "  adaptivePlugin\n" +
-        "])")*/
+"  resourceTimeGridPlugin,\n" +
+"  resourceTimelinePlugin,\n" +
+"  resourceDayGridPlugin,\n" +
+"  adaptivePlugin\n" +
+"])")*/
 
-public class FullCalendarProPageConfigurator
-        implements IPageConfigurator<FullCalendarProPageConfigurator>
-{
+public class FullCalendarProPageConfigurator implements IPageConfigurator<FullCalendarProPageConfigurator> {
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
-
 }

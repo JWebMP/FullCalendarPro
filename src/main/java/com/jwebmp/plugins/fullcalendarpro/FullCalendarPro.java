@@ -19,16 +19,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 @NgOnDestroy("this.subscriptionResources?.unsubscribe();")
-
-
-@NgImportReference(value = "resourceDayGridPlugin", reference = "@fullcalendar/resource-daygrid", wrapValueInBraces = false)
-@NgImportReference(value = "resourceTimeGridPlugin", reference = "@fullcalendar/resource-timegrid", wrapValueInBraces = false)
-@NgImportReference(value = "resourceTimelinePlugin", reference = "@fullcalendar/resource-timeline", wrapValueInBraces = false)
+@NgImportReference(
+        value = "resourceDayGridPlugin",
+        reference = "@fullcalendar/resource-daygrid",
+        wrapValueInBraces = false)
+@NgImportReference(
+        value = "resourceTimeGridPlugin",
+        reference = "@fullcalendar/resource-timegrid",
+        wrapValueInBraces = false)
+@NgImportReference(
+        value = "resourceTimelinePlugin",
+        reference = "@fullcalendar/resource-timeline",
+        wrapValueInBraces = false)
 @NgImportReference(value = "adaptivePlugin", reference = "@fullcalendar/adaptive", wrapValueInBraces = false)
-
 @NgField("private handlerResourcesId : string;")
 @NgConstructorBody("this.handlerResourcesId = this.generateHandlerId();")
-
 @NgMethod("""
         \tinitializeResources() {
                   // General listener
@@ -44,7 +49,6 @@ import java.util.List;
                       .subscribe(resourcesObserver);
               }
         """)
-
 @NgMethod("""
         \thandleResourceEvents(data: any) {
                   if (typeof data === 'string') {
@@ -57,7 +61,6 @@ import java.util.List;
                   }
               }
         """)
-
 @NgAfterViewInit("""
         \tthis.initializeResources();
         """)
@@ -88,7 +91,6 @@ public abstract class FullCalendarPro<J extends FullCalendarPro<J>> extends Full
     protected FullCalendarPro() {
         super();
     }
-
 
     public FullCalendarPro(String id) {
         super(id);
@@ -144,30 +146,27 @@ public abstract class FullCalendarPro<J extends FullCalendarPro<J>> extends Full
 
     @Override
     public List<String> methods() {
-        //List<String> methods = super.methods();
+        // List<String> methods = super.methods();
         List<String> methods = new ArrayList<>();
-        methods.add("fetchData() {\n" +
-                "this.eventBusService.send(this.listenerName + 'Options', {\n" +
-                "            className: this.clazzName,\n" +
-                "            listenerName: this.listenerName + 'Options'\n" +
-                "        }, this.listenerName + 'Options');" +
-                "" +
-                "" +
-                "        this.eventBusService.send(this.listenerName + 'Resources', {\n" +
-                "            className: this.clazzName,\n" +
-                "            listenerName: this.listenerName + 'Resources'\n" +
-                "        }, this.listenerName + 'Resources');\n" +
-
-                "" +
-                "" +
-                "                 //   alert('fetching evnts');\n" +
-                "                    this.eventBusService.send(this.listenerName, {\n" +
-                "                        className: this.clazzName,\n" +
-                "                        listenerName: this.listenerName\n" +
-                "                    }, this.listenerName);\n" +
-                "    }"
-        );
-/*
+        methods.add("fetchData() {\n" + "this.eventBusService.send(this.listenerName + 'Options', {\n"
+                + "            className: this.clazzName,\n"
+                + "            listenerName: this.listenerName + 'Options'\n"
+                + "        }, this.listenerName + 'Options');"
+                + ""
+                + ""
+                + "        this.eventBusService.send(this.listenerName + 'Resources', {\n"
+                + "            className: this.clazzName,\n"
+                + "            listenerName: this.listenerName + 'Resources'\n"
+                + "        }, this.listenerName + 'Resources');\n"
+                + ""
+                + ""
+                + "                 //   alert('fetching evnts');\n"
+                + "                    this.eventBusService.send(this.listenerName, {\n"
+                + "                        className: this.clazzName,\n"
+                + "                        listenerName: this.listenerName\n"
+                + "                    }, this.listenerName);\n"
+                + "    }");
+        /*
         methods.add(" ngAfterContentChecked(): void {\n" +
                             "    }\n" +
                             "\n" +
@@ -204,24 +203,29 @@ public abstract class FullCalendarPro<J extends FullCalendarPro<J>> extends Full
         try {
             if (enableResourceLabelTemplate) {
                 NgTemplateElement resourceLabelContent = new NgTemplateElement("resourceLabelContent").withLetArg();
-                resourceLabelContent.add("<span class=\"fc-tpl fc-resource-label\">{{ arg?.resource?.title || arg?.resource?.id }}</span>");
+                resourceLabelContent.add(
+                        "<span class=\"fc-tpl fc-resource-label\">{{ arg?.resource?.title || arg?.resource?.id }}</span>");
                 super.add(resourceLabelContent);
             }
 
             if (enableResourceAreaHeaderTemplate) {
-                NgTemplateElement resourceAreaHeaderContent = new NgTemplateElement("resourceAreaHeaderContent").withLetArg();
+                NgTemplateElement resourceAreaHeaderContent =
+                        new NgTemplateElement("resourceAreaHeaderContent").withLetArg();
                 resourceAreaHeaderContent.add("<span class=\"fc-tpl fc-resource-area-header\">Resources</span>");
                 super.add(resourceAreaHeaderContent);
             }
 
             if (enableResourceAreaColumnTemplates) {
                 // resource area column templates (to be bound via @ViewChild and options.resourceAreaColumns)
-                NgTemplateElement resourceAreaColumnHeader = new NgTemplateElement("resourceAreaColumnHeader").withLetArg();
-                resourceAreaColumnHeader.add("<strong class=\"fc-tpl fc-resource-col-header\">{{ arg?.field || 'Col' }}</strong>");
+                NgTemplateElement resourceAreaColumnHeader =
+                        new NgTemplateElement("resourceAreaColumnHeader").withLetArg();
+                resourceAreaColumnHeader.add(
+                        "<strong class=\"fc-tpl fc-resource-col-header\">{{ arg?.field || 'Col' }}</strong>");
                 super.add(resourceAreaColumnHeader);
 
                 NgTemplateElement resourceAreaColumnCell = new NgTemplateElement("resourceAreaColumnCell").withLetArg();
-                resourceAreaColumnCell.add("<span class=\"fc-tpl fc-resource-col-cell\">{{ arg?.resource?.extendedProps?.[arg?.field] || arg?.text }}</span>");
+                resourceAreaColumnCell.add(
+                        "<span class=\"fc-tpl fc-resource-col-cell\">{{ arg?.resource?.extendedProps?.[arg?.field] || arg?.text }}</span>");
                 super.add(resourceAreaColumnCell);
             }
         } catch (Exception ignored) {
@@ -234,16 +238,17 @@ public abstract class FullCalendarPro<J extends FullCalendarPro<J>> extends Full
     protected void registerWebSocketListeners() {
         super.registerWebSocketListeners();
         if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerNameResources())) {
-            IGuicedWebSocket.addWebSocketMessageReceiver(new InitialResourceEventsReceiver(getListenerNameResources(), getClass()));
+            IGuicedWebSocket.addWebSocketMessageReceiver(
+                    new InitialResourceEventsReceiver(getListenerNameResources(), getClass()));
         }
     }
 
-    private static class InitialResourceEventsReceiver extends WebSocketAbstractCallReceiver<InitialResourceEventsReceiver> {
+    private static class InitialResourceEventsReceiver
+            extends WebSocketAbstractCallReceiver<InitialResourceEventsReceiver> {
         private String listenerName;
         private Class<? extends FullCalendarPro> actionClass;
 
-        public InitialResourceEventsReceiver() {
-        }
+        public InitialResourceEventsReceiver() {}
 
         public InitialResourceEventsReceiver(String listenerName, Class<? extends FullCalendarPro> actionClass) {
             this.listenerName = listenerName;
@@ -257,24 +262,21 @@ public abstract class FullCalendarPro<J extends FullCalendarPro<J>> extends Full
 
         @Override
         public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response) {
-            return io.smallrye.mutiny.Uni.createFrom()
-                    .item(() -> {
-                        try {
-                            actionClass = (Class<? extends FullCalendarPro>) Class.forName(call.getClassName());
-                            listenerName = call.getUnknownFields()
-                                    .get("listenerName")
-                                    .toString();
-                        } catch (ClassNotFoundException e) {
-                            e.printStackTrace();
-                        }
-                        FullCalendarResourceItemsList initialEvents = IGuiceContext.get(actionClass)
-                                .getInitialResources();
-                        if (initialEvents == null) {
-                            return null;
-                        }
-                        response.addDataResponse(listenerName, initialEvents);
-                        return response;
-                    });
+            return io.smallrye.mutiny.Uni.createFrom().item(() -> {
+                try {
+                    actionClass = (Class<? extends FullCalendarPro>) Class.forName(call.getClassName());
+                    listenerName = call.getUnknownFields().get("listenerName").toString();
+                } catch (ClassNotFoundException e) {
+                    e.printStackTrace();
+                }
+                FullCalendarResourceItemsList initialEvents =
+                        IGuiceContext.get(actionClass).getInitialResources();
+                if (initialEvents == null) {
+                    return null;
+                }
+                response.addDataResponse(listenerName, initialEvents);
+                return response;
+            });
         }
     }
 }
