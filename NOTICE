@@ -1,0 +1,19 @@
+JWebMP fullcalendar-pro
+Copyright (c) JWebMP contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This plugin declares the following third-party libraries as npm dependencies. They are
+downloaded by the application build and are not redistributed in this artifact; each remains
+under its own licence.
+
+  @fullcalendar/adaptive - SEE LICENSE IN LICENSE.md - https://fullcalendar.io/docs/print
+  @fullcalendar/resource-daygrid - SEE LICENSE IN LICENSE.md - https://fullcalendar.io/docs/resource-daygrid-view
+  @fullcalendar/resource-timegrid - SEE LICENSE IN LICENSE.md - https://fullcalendar.io/docs/vertical-resource-view
+  @fullcalendar/resource-timeline - SEE LICENSE IN LICENSE.md - https://fullcalendar.io/docs/timeline-view
+
+Licence of the following libraries must be confirmed or obtained separately before use:
+  @fullcalendar/adaptive (SEE LICENSE IN LICENSE.md)
+  @fullcalendar/resource-daygrid (SEE LICENSE IN LICENSE.md)
+  @fullcalendar/resource-timegrid (SEE LICENSE IN LICENSE.md)
+  @fullcalendar/resource-timeline (SEE LICENSE IN LICENSE.md)
