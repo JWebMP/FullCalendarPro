@@ -12,8 +12,9 @@ under its own licence.
   @fullcalendar/resource-timegrid - SEE LICENSE IN LICENSE.md - https://fullcalendar.io/docs/vertical-resource-view
   @fullcalendar/resource-timeline - SEE LICENSE IN LICENSE.md - https://fullcalendar.io/docs/timeline-view
 
-Licence of the following libraries must be confirmed or obtained separately before use:
-  @fullcalendar/adaptive (SEE LICENSE IN LICENSE.md)
-  @fullcalendar/resource-daygrid (SEE LICENSE IN LICENSE.md)
-  @fullcalendar/resource-timegrid (SEE LICENSE IN LICENSE.md)
-  @fullcalendar/resource-timeline (SEE LICENSE IN LICENSE.md)
+Separate licence required for the FullCalendar Premium packages:
+  The packages marked "SEE LICENSE IN LICENSE.md" are FullCalendar Premium and are not MIT. Their
+  licence terms (https://fullcalendar.io/license) offer a commercial licence, a Creative Commons
+  Attribution-NonCommercial-NoDerivatives licence, or the GNU GPL v3. None of these is the Apache
+  License of this plugin, and they are not redistributed here. Choose the licence that fits your
+  use and obtain it before enabling the Premium features.
