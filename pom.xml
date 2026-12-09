@@ -18,9 +18,9 @@
     <artifactId>full-calendar-pro</artifactId>
     <packaging>jar</packaging>
     <version>2.0.3-SNAPSHOT</version>
-    <name>Full Calendar Pro</name>
+    <name>JWebMP Full Calendar Pro Plugin</name>
     <url>https://github.com/JWebMP/FullCalendarPro</url>
-    <description>The JWebSwing implementation for the Full Calendar Widget</description>
+    <description>JWebMP plugin for FullCalendar Premium 6.1 resource scheduling (npm @fullcalendar/resource-*, adaptive; separate FullCalendar Premium licence required): FullCalendarPro component on top of the Full Calendar plugin</description>
 
     <dependencies>
         <dependency>
@@ -97,6 +97,31 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-testCompile</id>
+                        <configuration>
+                            <compilerArgs combine.children="append">
+                                <arg>--add-exports</arg>
+                                <arg>com.jwebmp.core.angular/com.jwebmp.core.base.angular.services.compiler.setup=com.jwebmp.plugins.fullcalendarpro</arg>
+                            </compilerArgs>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>--add-reads com.jwebmp.plugins.fullcalendarpro=tools.jackson.databind --add-reads com.jwebmp.plugins.fullcalendarpro=com.jwebmp.core.base.angular.client --add-exports com.jwebmp.core.angular/com.jwebmp.core.base.angular.services.compiler.setup=com.jwebmp.plugins.fullcalendarpro</argLine>
+                    <systemPropertyVariables>
+                        <jwebmp.outputDirectory>${project.build.directory}/ng-output</jwebmp.outputDirectory>
+                    </systemPropertyVariables>
+                </configuration>
             </plugin>
         </plugins>
     </build>

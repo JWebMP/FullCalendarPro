@@ -18,6 +18,16 @@ import com.jwebmp.plugins.fullcalendar.options.resources.FullCalendarResourceIte
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * A {@link FullCalendar} with the FullCalendar Premium (scheduler) resource views: resource day grid, resource time
+ * grid and timeline. It adds a resources channel to the server side listeners of the calendar, with the resources of
+ * {@link #getInitialResources()}, and opt-in Angular templates for the resource label and the resource area.
+ * <p>
+ * The Premium packages need a separate FullCalendar licence, see the {@code NOTICE} of this plugin.
+ *
+ * @param <J> the concrete type, for fluent chaining
+ * @see <a href="https://fullcalendar.io/docs/premium">FullCalendar Premium</a>
+ */
 @NgOnDestroy("this.subscriptionResources?.unsubscribe();")
 @NgImportReference(
         value = "resourceDayGridPlugin",
@@ -96,6 +106,12 @@ public abstract class FullCalendarPro<J extends FullCalendarPro<J>> extends Full
         super(id);
     }
 
+    /**
+     * Provides the resources (rooms, people, machines) that the calendar shows when it loads. It is called when the
+     * client asks for them through the resources listener of this calendar.
+     *
+     * @return the initial resources, or null to send none
+     */
     public abstract FullCalendarResourceItemsList getInitialResources();
 
     // Template flags for Pro (opt-in). Default false so no ng-template markup unless enabled explicitly.
@@ -103,30 +119,63 @@ public abstract class FullCalendarPro<J extends FullCalendarPro<J>> extends Full
     private boolean enableResourceAreaHeaderTemplate;
     private boolean enableResourceAreaColumnTemplates;
 
+    /**
+     * Returns whether the enable resource label template setting is on.
+     *
+     * @return true if the enable resource label template setting is on
+     */
     public boolean isEnableResourceLabelTemplate() {
         return enableResourceLabelTemplate;
     }
 
+    /**
+     * Returns whether the enable resource area header template setting is on.
+     *
+     * @return true if the enable resource area header template setting is on
+     */
     public boolean isEnableResourceAreaHeaderTemplate() {
         return enableResourceAreaHeaderTemplate;
     }
 
+    /**
+     * Returns whether the enable resource area column templates setting is on.
+     *
+     * @return true if the enable resource area column templates setting is on
+     */
     public boolean isEnableResourceAreaColumnTemplates() {
         return enableResourceAreaColumnTemplates;
     }
 
+    /**
+     * Sets the enable resource label template.
+     *
+     * @param enable the new enable resource label template
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setEnableResourceLabelTemplate(boolean enable) {
         this.enableResourceLabelTemplate = enable;
         return (J) this;
     }
 
+    /**
+     * Sets the enable resource area header template.
+     *
+     * @param enable the new enable resource area header template
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setEnableResourceAreaHeaderTemplate(boolean enable) {
         this.enableResourceAreaHeaderTemplate = enable;
         return (J) this;
     }
 
+    /**
+     * Sets the enable resource area column templates.
+     *
+     * @param enable the new enable resource area column templates
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setEnableResourceAreaColumnTemplates(boolean enable) {
         this.enableResourceAreaColumnTemplates = enable;

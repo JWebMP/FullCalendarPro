@@ -10,7 +10,7 @@ import java.time.*;
 public class FullCalendarProComponentExample extends FullCalendarPro<FullCalendarProComponentExample> {
     public FullCalendarProComponentExample() {
         super("fcjweb");
-        setSelectEvent(new FullCalendarSelectEventTest());
+        setSelectEvent(new ExampleSelectEvent());
     }
 
     @Override

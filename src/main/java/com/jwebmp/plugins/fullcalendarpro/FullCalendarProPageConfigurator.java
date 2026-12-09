@@ -23,26 +23,28 @@ import com.jwebmp.core.services.IPage;
 import com.jwebmp.core.services.IPageConfigurator;
 
 /**
- * The 3 meta tags *must* come first in the head; any other head content must come *after* these tags
+ * Page configurator of the FullCalendar Premium (scheduler) extension of the Full Calendar plugin. It contributes the
+ * npm dependencies of the premium resource views: {@code @fullcalendar/resource-timegrid},
+ * {@code @fullcalendar/resource-timeline}, {@code @fullcalendar/resource-daygrid} and {@code @fullcalendar/adaptive}.
  * <p>
- * HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries WARNING: Respond.js doesn't work if you view the page via
- * file://
+ * These packages are not MIT: FullCalendar Premium is licensed separately (commercial, Creative Commons
+ * non-commercial or GPL v3), see {@code NOTICE}. They are not redistributed with this plugin.
  */
 @PluginInformation(
-        pluginName = "Full Calendar",
+        pluginName = "Full Calendar Pro",
         pluginUniqueName = "full-calendar-pro",
         pluginDescription =
-                "Full Calendar Pro is the purchased library from the free, open-source project that enables you to design full calendar-like features and functions that is fully interactive, ajax controlled and mobile friendly. ",
-        pluginVersion = "6.1.19",
-        pluginDependancyUniqueIDs = "jquery,moment",
-        pluginCategories = "jquery, calendar, schedular, event planner, events, ui, web",
-        pluginSubtitle = "Display a full-size drag-n-drop event calendar, leveraging jQuery. ",
+                "Full Calendar Pro adds the FullCalendar Premium resource views (timeline, resource day grid and resource time grid) to the Full Calendar plugin. FullCalendar Premium needs a separate licence.",
+        pluginVersion = "6.1.22",
+        pluginDependancyUniqueIDs = "full-calendar",
+        pluginCategories = "calendar, scheduler, resources, timeline, event planner, events, ui, web",
+        pluginSubtitle = "Resource scheduling views (timeline, resource day grid and time grid) for Full Calendar. ",
         pluginGitUrl = "https://github.com/GedMarc/JWebMP-FullCalendarPlugin",
         pluginSourceUrl = "https://github.com/fullcalendar",
         pluginWikiUrl = "https://github.com/GedMarc/JWebMP-FullCalendarPlugin/wiki",
         pluginOriginalHomepage = "https://fullcalendar.io/",
         pluginSourceDonateUrl = "https://fullcalendar.io/donate/",
-        pluginDownloadUrl = "https://mvnrepository.com/artifact/com.jwebmp.plugins.jquery/jwebmp-full-calendar",
+        pluginDownloadUrl = "https://mvnrepository.com/artifact/com.jwebmp.plugins/full-calendar-pro",
         pluginIconUrl = "",
         pluginIconImageUrl = "",
         pluginLastUpdatedDate = "2025/10/29",
@@ -50,10 +52,10 @@ import com.jwebmp.core.services.IPageConfigurator;
         pluginArtifactId = "full-calendar-pro",
         pluginModuleName = "com.jwebmp.plugins.fullcalendarpro",
         pluginStatus = PluginStatus.Released)
-@TsDependency(value = "@fullcalendar/resource-timegrid", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/resource-timeline", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/adaptive", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/resource-daygrid", version = "^6.1.19")
+@TsDependency(value = "@fullcalendar/resource-timegrid", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/resource-timeline", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/adaptive", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/resource-daygrid", version = "^6.1.22")
 
 /*
 
